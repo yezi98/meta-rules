@@ -40,8 +40,9 @@ DOMAIN-SUFFIX,theengagelab.com
 DOMAIN-SUFFIX,engage7.com
 DOMAIN-SUFFIX,engageforce.net
 
-# ── 9. 致富通海外 APM 性能监控与行为埋点 SDK (防止被 cn_domain 抢答直连导致超时) ──
+# ── 9. 致富通海外 APM 性能监控、设备指纹与行为埋点 SDK (防止被 cn_domain 抢答直连或漏入漏网之鱼) ──
 DOMAIN-SUFFIX,ap-southeast-1.volces.com
+DOMAIN-SUFFIX,fpconfig.net
 
 # ── 10. 金融 App 落地定位校准接口 ──
 DOMAIN,ipapi.co
