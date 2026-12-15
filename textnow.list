@@ -54,3 +54,14 @@ DOMAIN-SUFFIX,bidmachine.io
 DOMAIN-SUFFIX,iabtechlab.com
 DOMAIN-SUFFIX,app-ads-services.com
 DOMAIN,imasdk.googleapis.com
+DOMAIN,pubads.g.doubleclick.net
+DOMAIN,securepubads.g.doubleclick.net
+DOMAIN,googleads.g.doubleclick.net
+DOMAIN,pagead2.googlesyndication.com
+DOMAIN-SUFFIX,doubleverify.com
+DOMAIN-SUFFIX,dv.tech
+DOMAIN-SUFFIX,moloco.com
+DOMAIN-SUFFIX,adsmoloco.com
+DOMAIN-SUFFIX,transcend.io
+DOMAIN-SUFFIX,transcend-cdn.com
+DOMAIN-SUFFIX,transcend-mobile-consent.com
