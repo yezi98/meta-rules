@@ -590,6 +590,10 @@ DOMAIN-SUFFIX,dogecoin.com
 DOMAIN-SUFFIX,ripple.com
 # Infura (ConsenSys 旗下以太坊/IPFS 全球核心 RPC 节点基础设施)
 DOMAIN-SUFFIX,infura.io
+# PublicNode / Chainstack / Linea 多链公链 RPC 节点基础设施 (2026-12-16 日志排查补录)
+DOMAIN-SUFFIX,publicnode.com
+DOMAIN-SUFFIX,chainstack.com
+DOMAIN-SUFFIX,linea.build
 # Blockfrost (Cardano 链上即时开发 API 节点网关)
 DOMAIN-SUFFIX,blockfrost.io
 # Wynd Labs (Cosmos 生态去中心化应用网络开发机构)
