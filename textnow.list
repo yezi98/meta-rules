@@ -58,6 +58,9 @@ DOMAIN,pubads.g.doubleclick.net
 DOMAIN,securepubads.g.doubleclick.net
 DOMAIN,googleads.g.doubleclick.net
 DOMAIN,pagead2.googlesyndication.com
+DOMAIN,tpc.googlesyndication.com
+DOMAIN,www.googletagservices.com
+DOMAIN-SUFFIX,smadex.com
 DOMAIN-SUFFIX,doubleverify.com
 DOMAIN-SUFFIX,dv.tech
 DOMAIN-SUFFIX,moloco.com
