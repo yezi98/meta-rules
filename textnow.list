@@ -39,3 +39,18 @@ DOMAIN-SUFFIX,iad-07.braze.com
 DOMAIN-SUFFIX,braze-images.com
 DOMAIN-SUFFIX,adsbynimbus.com
 IP-CIDR,18.97.0.0/18,no-resolve
+
+# ── 6. TextNow 看广告赚点数（激励视频广告联盟、竞价与 IAB 合规校验，统一走美国家宽）──
+DOMAIN-SUFFIX,vungle.com
+DOMAIN-SUFFIX,liftoff.io
+DOMAIN-SUFFIX,amazon-adsystem.com
+DOMAIN-SUFFIX,pubmatic.com
+DOMAIN-SUFFIX,inner-active.mobi
+DOMAIN-SUFFIX,fyber.com
+DOMAIN-SUFFIX,inmobi.com
+DOMAIN-SUFFIX,inmobi.cn
+DOMAIN-SUFFIX,inmobicdn.net
+DOMAIN-SUFFIX,bidmachine.io
+DOMAIN-SUFFIX,iabtechlab.com
+DOMAIN-SUFFIX,app-ads-services.com
+DOMAIN,imasdk.googleapis.com
