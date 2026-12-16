@@ -28,5 +28,16 @@ DOMAIN,kraken.zendesk.com
 # 必须与主站 API 保持完全一致的英国家宽出口 IP，防止风控侧检测到机房 IP 或出口地区割裂
 # Sardine.ai 设备指纹与 IP 风险评分 (api.sardine.ai / p.sardine.ai / *.d.sardine.ai)
 DOMAIN-SUFFIX,sardine.ai
-# nSure.ai 刷卡买币/出入金支付反欺诈引擎 (sdk.nsureapi.com)
+# nSure.ai 刷卡买币/出入金支付反欺诈引擎 (sdk.nsureapi.com / sdk-service.nsureapi.com)
 DOMAIN-SUFFIX,nsureapi.com
+
+# ── 4. Plaid 英国银行绑卡 / Open Banking 与 Foil 反欺诈 STUN/TURN 矩阵 ──
+# 现场日志实测捕获：Kraken/Krak 绑卡与入金调用 Plaid + Foil STUN + FingerprintJS TURN 检测真实出口 IP
+# 注意：本规则集必须在主配置中排在 DOMAIN-KEYWORD,stun 与 UDP 3478 直连规则之前，严防 STUN 穿透泄漏国内真实 IP！
+DOMAIN-SUFFIX,plaid.com
+DOMAIN-SUFFIX,usefoil.com
+IP-CIDR,34.145.184.96/32,no-resolve
+DOMAIN-SUFFIX,fpjs.io
+
+# ── 5. Krak / Kraken 嵌入式自托管钱包鉴权 ──
+DOMAIN-SUFFIX,privy.io
