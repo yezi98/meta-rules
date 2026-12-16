@@ -1,0 +1,32 @@
+# NAME: kraken
+# DESC: Kraken / Kraken Pro / Krak 专属合规与反欺诈风控分流规则集
+# REPO: https://github.com/yezi98/meta-rules
+# 用途: 供 nikki(mihomo) 与 Shadowrocket 以 RULE-SET 引用，出口定向至「🐙 Kraken」(默认锁定 URnetwork 英国家宽)
+# 维护: 在 GitHub 修改本文件后，路由器执行 curl 热更新即可生效，无需重启 nikki：
+#       curl -X PUT -H "Authorization: Bearer 653527" http://127.0.0.1:9090/providers/rules/kraken_domain
+
+# ── 1. Kraken / Kraken Pro / Krak 官方核心与生态域 ──
+# 涵盖 www / pro / api / iapi / ws-frontend / ws-auth / ws-portfolio / futures / sg / fsdkvd0 / ftlofs1~2 / assets / assets-cms / assets-pay / support.kraken.com
+DOMAIN-SUFFIX,kraken.com
+# Krak 全球收付款与 Krak Card 专属主域
+DOMAIN-SUFFIX,krak.app
+# Kraken 官方短链与备用跳转域
+DOMAIN-SUFFIX,kraken.onl
+# Kraken 官方图表平台 (Cryptowatch)
+DOMAIN-SUFFIX,cryptowat.ch
+# Kraken 英国 FCA 持牌衍生品子公司 (Crypto Facilities / Kraken Derivatives)
+DOMAIN-SUFFIX,cryptofacilities.com
+# Kraken 母公司 Payward Inc. 官方域
+DOMAIN-SUFFIX,payward.com
+# Kraken 静态资源 CDN 域
+DOMAIN-SUFFIX,krakenstatic.com
+
+# ── 2. Kraken 专属客服系统 ──
+DOMAIN,kraken.zendesk.com
+
+# ── 3. Kraken / Krak 内嵌设备指纹与支付反欺诈风控矩阵 ──
+# 必须与主站 API 保持完全一致的英国家宽出口 IP，防止风控侧检测到机房 IP 或出口地区割裂
+# Sardine.ai 设备指纹与 IP 风险评分 (api.sardine.ai / p.sardine.ai / *.d.sardine.ai)
+DOMAIN-SUFFIX,sardine.ai
+# nSure.ai 刷卡买币/出入金支付反欺诈引擎 (sdk.nsureapi.com)
+DOMAIN-SUFFIX,nsureapi.com
