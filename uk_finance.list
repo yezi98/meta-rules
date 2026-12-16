@@ -57,7 +57,7 @@ DOMAIN-SUFFIX,verygood.systems
 DOMAIN-SUFFIX,verygoodvault.com
 
 # =========================================================================
-# 三、 LemFi (原 Lemonade Finance) 英国汇款与开户 KYC 矩阵 (5 条)
+# 三、 LemFi (原 Lemonade Finance) 英国汇款核心矩阵 (4 条)
 # =========================================================================
 # LemFi 品牌主域与静态资源 (asset.lemfi.com / mobile.lemfi.com)
 DOMAIN-SUFFIX,lemfi.com
@@ -67,5 +67,4 @@ DOMAIN-SUFFIX,lemonade.finance
 DOMAIN,lf-01207-prod.s3.eu-west-1.amazonaws.com
 # LemFi 专属 Firebase 实时活动与配置库
 DOMAIN,lemfi-campaign-store-production.firebaseio.com
-# Sumsub KYC 身份认证引擎 (api.sumsub.com，LemFi 开户实测捕获，兼顾 TransferGo 复用 Sumsub KYC)
-DOMAIN-SUFFIX,sumsub.com
+# 注：跨平台共用 KYC 引擎 sumsub.com 已独立拆解至 kyc.list（「🪪 KYC 认证」策略组），避免与非英国平台 KYC 串台

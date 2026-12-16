@@ -1,0 +1,35 @@
+# NAME: kyc
+# DESC: 全球主流跨平台共用 KYC / 身份与活体认证引擎独立规则集
+# REPO: https://github.com/yezi98/meta-rules
+# 用途: 供 nikki(mihomo) 与 Shadowrocket 以 RULE-SET 引用，出口定向至「🪪 KYC 认证」
+# 使用说明: 避免多国平台共用同一 KYC 引擎时出现 IP 国家割裂；做哪国平台认证，在面板一键将「🪪 KYC 认证」切至对应国家家宽即可。
+# 维护: 在 GitHub 修改本文件后，路由器执行 curl 热更新即可生效，无需重启 nikki：
+#       curl -X PUT -H "Authorization: Bearer 653527" http://127.0.0.1:9090/providers/rules/kyc_domain
+
+# ── 1. Sumsub (LemFi / TransferGo / Bybit / OKX / Bitget / Gate / MEXC 等多平台共用) ──
+DOMAIN-SUFFIX,sumsub.com
+
+# ── 2. Persona (Kraken / Krak / TextNow / OpenAI / Coinbase 等多平台共用) ──
+DOMAIN-SUFFIX,withpersona.com
+
+# ── 3. Onfido / Entrust IDV (Revolut / Monzo / TransferGo / 欧美银行与券商常用) ──
+DOMAIN-SUFFIX,onfido.com
+DOMAIN-SUFFIX,onfido.app
+
+# ── 4. Veriff (TransferGo / Wise / 欧洲金融平台常用) ──
+DOMAIN-SUFFIX,veriff.com
+DOMAIN-SUFFIX,veriff.me
+
+# ── 5. Jumio / Netverify (Binance / Coinbase / 全球交易所与银行常用) ──
+DOMAIN-SUFFIX,jumio.com
+DOMAIN-SUFFIX,netverify.com
+
+# ── 6. iProov (英国/欧洲银行、Gov.uk/HMRC 与 Onfido 内嵌活体人脸识别引擎) ──
+DOMAIN-SUFFIX,iproov.me
+DOMAIN-SUFFIX,iproov.com
+
+# ── 7. AU10TIX / Shufti Pro / Smile Identity (全球金融与跨境汇款常用 KYC 引擎) ──
+DOMAIN-SUFFIX,au10tix.com
+DOMAIN-SUFFIX,au10tixservices.com
+DOMAIN-SUFFIX,shuftipro.com
+DOMAIN-SUFFIX,smileidentity.com
