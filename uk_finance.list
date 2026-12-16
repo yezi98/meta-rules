@@ -57,12 +57,18 @@ DOMAIN-SUFFIX,verygood.systems
 DOMAIN-SUFFIX,verygoodvault.com
 
 # =========================================================================
-# 三、 LemFi (原 Lemonade Finance) 英国汇款核心矩阵 (4 条)
+# 三、 LemFi (原 Lemonade Finance) 英国汇款核心与反 VPN 风控矩阵 (7 条)
 # =========================================================================
 # LemFi 品牌主域与静态资源 (asset.lemfi.com / mobile.lemfi.com)
 DOMAIN-SUFFIX,lemfi.com
+# LemFi 新一代云端主 API 网关 (api.lemfi.cloud，冷启动实测捕获)
+DOMAIN-SUFFIX,lemfi.cloud
 # LemFi 移动端实际核心底层 API 与 WebSocket (app / lemfi-app-bff / websocket / elp-app / esim.lemonade.finance)
 DOMAIN-SUFFIX,lemonade.finance
+# Incognia 金融反 VPN / 位置防欺诈引擎 (service2 / service4.us.incognia.com，防止掉入机房代理弹出 VPN 警告)
+DOMAIN-SUFFIX,incognia.com
+# LemFi 专属 Crowdin 多语言配置接口
+DOMAIN,lemfi.api.crowdin.com
 # LemFi 爱尔兰 AWS S3 专属资料与附件存储桶
 DOMAIN,lf-01207-prod.s3.eu-west-1.amazonaws.com
 # LemFi 专属 Firebase 实时活动与配置库
