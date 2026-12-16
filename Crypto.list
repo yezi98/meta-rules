@@ -317,10 +317,7 @@ DOMAIN-SUFFIX,kucoin.plus
 # =========================================================================
 # Coinbase (美国纳斯达克上市合规交易所)
 DOMAIN-SUFFIX,coinbase.com
-# Kraken (美国老牌持牌合规数字资产交易所)
-DOMAIN-SUFFIX,kraken.com
-# Kraken 官方备用与跳转通道
-DOMAIN-SUFFIX,kraken.onl
+# 注：Kraken (kraken.com / kraken.onl) 已拆解独立至「🐙 Kraken」分流组（默认锁定 URnetwork 英国家宽）
 # Crypto.com (Cronos, 知名合规大所与 Visa 加密卡平台)
 DOMAIN-SUFFIX,crypto.com
 # Bitfinex (iFinex / Tether 旗下老牌交易所)
