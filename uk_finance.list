@@ -1,0 +1,71 @@
+# NAME: uk_finance
+# DESC: 英国金融平台专属规则集 (Kraken / Kraken Pro / Krak / TransferGo / LemFi)
+# REPO: https://github.com/yezi98/meta-rules
+# 用途: 供 nikki(mihomo) 与 Shadowrocket 以 RULE-SET 引用，出口定向至「🇬🇧 英国金融平台」(默认锁定 URnetwork 英国家宽)
+# 维护: 在 GitHub 修改本文件后，路由器执行 curl 热更新即可生效，无需重启 nikki：
+#       curl -X PUT -H "Authorization: Bearer 653527" http://127.0.0.1:9090/providers/rules/uk_finance_domain
+
+# =========================================================================
+# 一、 Kraken / Kraken Pro / Krak 合规交易与反欺诈风控矩阵 (15 条)
+# =========================================================================
+# ── 1. Kraken / Kraken Pro / Krak 官方核心与生态域 ──
+# 涵盖 www / pro / api / iapi / ws-frontend / ws-auth / ws-portfolio / futures / sg / fsdkvd0 / ftlofs1~2 / assets / assets-cms / assets-pay / assets-sir / pci / status / support.kraken.com
+DOMAIN-SUFFIX,kraken.com
+# Krak 全球收付款与 Krak Card 专属主域 (krak.app / iapi.krak.app / link.krak.app)
+DOMAIN-SUFFIX,krak.app
+# Kraken 官方短链与备用跳转域
+DOMAIN-SUFFIX,kraken.onl
+# Kraken 官方图表平台 (Cryptowatch)
+DOMAIN-SUFFIX,cryptowat.ch
+# Kraken 英国 FCA 持牌衍生品子公司 (Crypto Facilities / Kraken Derivatives)
+DOMAIN-SUFFIX,cryptofacilities.com
+# Kraken 母公司 Payward Inc. 官方域
+DOMAIN-SUFFIX,payward.com
+# Kraken 静态资源 CDN 域
+DOMAIN-SUFFIX,krakenstatic.com
+
+# ── 2. Kraken 专属客服系统 ──
+DOMAIN,kraken.zendesk.com
+
+# ── 3. Kraken / Krak 内嵌设备指纹与支付反欺诈风控矩阵 ──
+# Sardine.ai 设备指纹与 IP 风险评分 (api.sardine.ai / p.sardine.ai / *.d.sardine.ai)
+DOMAIN-SUFFIX,sardine.ai
+# nSure.ai 刷卡买币/出入金支付反欺诈引擎 (sdk.nsureapi.com / sdk-service.nsureapi.com)
+DOMAIN-SUFFIX,nsureapi.com
+
+# ── 4. Plaid 英国银行绑卡 / Open Banking 与 Foil 反欺诈 STUN/TURN 矩阵 ──
+# 注意：本规则集必须在主配置中排在 DOMAIN-KEYWORD,stun 与 UDP 3478 直连规则之前，严防 STUN 穿透泄漏国内真实 IP！
+DOMAIN-SUFFIX,plaid.com
+DOMAIN-SUFFIX,usefoil.com
+IP-CIDR,34.145.184.96/32,no-resolve
+DOMAIN-SUFFIX,fpjs.io
+
+# ── 5. Krak / Kraken 嵌入式自托管钱包鉴权 ──
+DOMAIN-SUFFIX,privy.io
+
+# =========================================================================
+# 二、 TransferGo 英国跨境汇款与 PCI 绑卡金库 (5 条)
+# =========================================================================
+# TransferGo 官方核心域 (api / auth / app / www / static.transfergo.com)
+DOMAIN-SUFFIX,transfergo.com
+# TransferGo 英国 FCA 持牌实体官方域
+DOMAIN-SUFFIX,transfergo.co.uk
+# TransferGo 专属客服系统
+DOMAIN,transfergo.zendesk.com
+# VGS (Very Good Security) 银行卡 PCI-DSS 加密采集与安全金库 (vgs-collect-keeper.apps.verygood.systems)
+DOMAIN-SUFFIX,verygood.systems
+DOMAIN-SUFFIX,verygoodvault.com
+
+# =========================================================================
+# 三、 LemFi (原 Lemonade Finance) 英国汇款与开户 KYC 矩阵 (5 条)
+# =========================================================================
+# LemFi 品牌主域与静态资源 (asset.lemfi.com / mobile.lemfi.com)
+DOMAIN-SUFFIX,lemfi.com
+# LemFi 移动端实际核心底层 API 与 WebSocket (app / lemfi-app-bff / websocket / elp-app / esim.lemonade.finance)
+DOMAIN-SUFFIX,lemonade.finance
+# LemFi 爱尔兰 AWS S3 专属资料与附件存储桶
+DOMAIN,lf-01207-prod.s3.eu-west-1.amazonaws.com
+# LemFi 专属 Firebase 实时活动与配置库
+DOMAIN,lemfi-campaign-store-production.firebaseio.com
+# Sumsub KYC 身份认证引擎 (api.sumsub.com，LemFi 开户实测捕获，兼顾 TransferGo 复用 Sumsub KYC)
+DOMAIN-SUFFIX,sumsub.com
