@@ -75,7 +75,7 @@ DOMAIN,lf-01207-prod.s3.eu-west-1.amazonaws.com
 DOMAIN,lemfi-campaign-store-production.firebaseio.com
 
 # =========================================================================
-# 四、 WorldFirst 万里汇英国账户核心与 Ant International 欧洲网关 (8 条)
+# 四、 WorldFirst 万里汇英国账户核心、Ant International 欧洲网关与防 CNAME 穿透补强 (17 条)
 # =========================================================================
 # WorldFirst 官方核心域 (m / imgs / portal / www / api.worldfirst.com)
 DOMAIN-SUFFIX,worldfirst.com
@@ -92,5 +92,19 @@ DOMAIN,ac.alipay.com
 # Ant International 海外静态资源与前端渲染网关 (仅 WorldFirst 实测捕获，零影响国内支付宝)
 DOMAIN,gw-intl.alipayobjects.com
 DOMAIN,render-intl.alipayobjects.com
+# Ant International 实测 CNAME 直连防穿透（因 alipay.com/alipayobjects.com 跳过 Fake-IP，客户端/反查会直接命中 CNAME）
+DOMAIN,ac.alipay.com.w.cdngslb.com
+DOMAIN,de.rr2.internet-intl.spanner.alipaydns.com
+DOMAIN,e8503.a.akamaiedge.net
+DOMAIN,e8503.dscx.akamaiedge.net
+DOMAIN,gw-intl.alipayobjects.com.danuoyi.tbcache.com
+# Ant International ZOLOZ / mPaaS 海外安全与配置网关（冷启动首包触发，防落入 cn_domain 泄漏国内 IP）
+DOMAIN,gw.zamcs.com
+# Alibaba International 海外静态资源 CDN（仅 WorldFirst 实测捕获，零国内淘宝/支付宝命中）
+DOMAIN,laz-g-cdn.alicdn.com
+# WorldFirst 专属德国区 Sentry 错误遥测
+DOMAIN,o4509983396134912.ingest.de.sentry.io
+# WorldFirst 专属 AppsFlyer 商户归因域 (t0q6nb-launches / t0q6nb-skadsdkless.appsflyersdk.com)
+DOMAIN-KEYWORD,t0q6nb
 
 # 注：跨平台共用 KYC 引擎 (sumsub.com / au10tixservices.com / 10tix.me 等) 已独立拆解至 kyc.list（「🪪 KYC 认证」策略组），避免与非英国平台 KYC 串台
