@@ -28,8 +28,11 @@ DOMAIN-SUFFIX,netverify.com
 DOMAIN-SUFFIX,iproov.me
 DOMAIN-SUFFIX,iproov.com
 
-# ── 7. AU10TIX / Shufti Pro / Smile Identity (全球金融与跨境汇款常用 KYC 引擎) ──
+# ── 7. AU10TIX / Shufti Pro / Smile Identity (全球金融与跨境汇款常用 KYC 引擎，含 WorldFirst 实测伴生域) ──
 DOMAIN-SUFFIX,au10tix.com
 DOMAIN-SUFFIX,au10tixservices.com
+DOMAIN-SUFFIX,10tix.me
+DOMAIN,apim-prod-weu-ng.azure-api.net
+DOMAIN,saprdweungmedia.blob.core.windows.net
 DOMAIN-SUFFIX,shuftipro.com
 DOMAIN-SUFFIX,smileidentity.com

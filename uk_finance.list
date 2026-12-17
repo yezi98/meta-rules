@@ -1,5 +1,5 @@
 # NAME: uk_finance
-# DESC: 英国金融平台专属规则集 (Kraken / Kraken Pro / Krak / TransferGo / LemFi)
+# DESC: 英国金融平台专属规则集 (Kraken / Kraken Pro / Krak / TransferGo / LemFi / WorldFirst)
 # REPO: https://github.com/yezi98/meta-rules
 # 用途: 供 nikki(mihomo) 与 Shadowrocket 以 RULE-SET 引用，出口定向至「🇬🇧 英国金融平台」(默认锁定 URnetwork 英国家宽)
 # 维护: 在 GitHub 修改本文件后，路由器执行 curl 热更新即可生效，无需重启 nikki：
@@ -73,4 +73,24 @@ DOMAIN,lemfi.api.crowdin.com
 DOMAIN,lf-01207-prod.s3.eu-west-1.amazonaws.com
 # LemFi 专属 Firebase 实时活动与配置库
 DOMAIN,lemfi-campaign-store-production.firebaseio.com
-# 注：跨平台共用 KYC 引擎 sumsub.com 已独立拆解至 kyc.list（「🪪 KYC 认证」策略组），避免与非英国平台 KYC 串台
+
+# =========================================================================
+# 四、 WorldFirst 万里汇英国账户核心与 Ant International 欧洲网关 (8 条)
+# =========================================================================
+# WorldFirst 官方核心域 (m / imgs / portal / www / api.worldfirst.com)
+DOMAIN-SUFFIX,worldfirst.com
+# WorldFirst 英国 FCA 持牌实体官方域
+DOMAIN-SUFFIX,worldfirst.co.uk
+# WorldFirst 中英双语客户端联动域 (m.worldfirst.com.cn，英国开户实测并发调用)
+DOMAIN-SUFFIX,worldfirst.com.cn
+# Ant International 海外前端/多语言/配置云 (cdn / bailingual / unleash-edge / config.marmot-cloud.com)
+DOMAIN-SUFFIX,marmot-cloud.com
+# Ant International 欧洲法兰克福 mPaaS 业务网关 (仅 WorldFirst 专属，零影响国内支付宝与 AlipayHK imdap-sea)
+DOMAIN,imdap-de.alipay.com
+# Ant International 海外统一账户中心 (仅 WorldFirst 实测捕获，零影响国内支付宝)
+DOMAIN,ac.alipay.com
+# Ant International 海外静态资源与前端渲染网关 (仅 WorldFirst 实测捕获，零影响国内支付宝)
+DOMAIN,gw-intl.alipayobjects.com
+DOMAIN,render-intl.alipayobjects.com
+
+# 注：跨平台共用 KYC 引擎 (sumsub.com / au10tixservices.com / 10tix.me 等) 已独立拆解至 kyc.list（「🪪 KYC 认证」策略组），避免与非英国平台 KYC 串台
