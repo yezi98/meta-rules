@@ -1,5 +1,5 @@
 # NAME: uk_finance
-# DESC: 英国金融平台专属规则集 (Kraken / Kraken Pro / Krak / TransferGo / LemFi / WorldFirst / Cashi)
+# DESC: 英国金融平台专属规则集 (Kraken / Kraken Pro / Krak / TransferGo / LemFi / WorldFirst / Cashi / Infini)
 # REPO: https://github.com/yezi98/meta-rules
 # 用途: 供 nikki(mihomo) 与 Shadowrocket 以 RULE-SET 引用，出口定向至「🇬🇧 英国金融平台」(默认锁定 URnetwork 英国家宽)
 # 维护: 在 GitHub 修改本文件后，路由器执行 curl 热更新即可生效，无需重启 nikki：
@@ -126,5 +126,22 @@ DOMAIN-KEYWORD,iwwqdm
 DOMAIN-KEYWORD,gcqmep8p
 # 英国 Open Banking 银行直连聚合网关 TrueLayer (auth.truelayer.com，Cashi / Kraken / TransferGo / LemFi 英国银行绑卡与 Faster Payments 充值共用，与 Plaid 同级防落入漏网之鱼)
 DOMAIN-SUFFIX,truelayer.com
+
+# =========================================================================
+# 六、 Infini 加密卡与账户核心、专属归因及 Expo 热更新矩阵 (8 条)
+# =========================================================================
+# Infini 官方核心全系域 (gateway / auth / join / www.infini.money)
+DOMAIN-SUFFIX,infini.money
+# Infini 专属 Sentry 错误与性能遥测
+DOMAIN,o4508516250157056.ingest.us.sentry.io
+# Infini 专属 AppsFlyer 商户归因域 (ugnptk.launches / skadsdkless / inapps / conversions / attr / gcdsdk 等，防被 chiefgroup 规则截胡至香港)
+DOMAIN-KEYWORD,ugnptk
+# Infini PostHog 产品配置与遥测 (原落入漏网之鱼)
+DOMAIN,us.i.posthog.com
+DOMAIN,us-assets.i.posthog.com
+# Infini / Kraken 共用 React Native Expo EAS 热更新与静态资源域 (原落入漏网之鱼)
+DOMAIN,u.expo.dev
+DOMAIN,i.expo.dev
+DOMAIN,assets.eascdn.net
 
 # 注：跨平台共用 KYC 引擎 (sumsub.com / au10tixservices.com / 10tix.me 等) 已独立拆解至 kyc.list（「🪪 KYC 认证」策略组），避免与非英国平台 KYC 串台
