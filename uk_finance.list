@@ -1,5 +1,5 @@
 # NAME: uk_finance
-# DESC: 英国金融平台专属规则集 (Kraken / Kraken Pro / Krak / TransferGo / LemFi / WorldFirst)
+# DESC: 英国金融平台专属规则集 (Kraken / Kraken Pro / Krak / TransferGo / LemFi / WorldFirst / Cashi)
 # REPO: https://github.com/yezi98/meta-rules
 # 用途: 供 nikki(mihomo) 与 Shadowrocket 以 RULE-SET 引用，出口定向至「🇬🇧 英国金融平台」(默认锁定 URnetwork 英国家宽)
 # 维护: 在 GitHub 修改本文件后，路由器执行 curl 热更新即可生效，无需重启 nikki：
@@ -106,5 +106,21 @@ DOMAIN,laz-g-cdn.alicdn.com
 DOMAIN,o4509983396134912.ingest.de.sentry.io
 # WorldFirst 专属 AppsFlyer 商户归因域 (t0q6nb-launches / t0q6nb-skadsdkless.appsflyersdk.com)
 DOMAIN-KEYWORD,t0q6nb
+
+# =========================================================================
+# 五、 Cashi 英国电子钱包/银行卡核心、设备指纹与专属 SDK 矩阵 (6 条)
+# =========================================================================
+# Cashi 官方核心全系域 (cashi-server / amp-gw / strapi / cdn / cdn.staging / di-relay / app / refer.cashi.com)
+DOMAIN-SUFFIX,cashi.com
+# Cashi 专属设备指纹反欺诈配置分片 (与 di-relay.cashi.com 同步触发；精准剥离，不影响致富证券其他 fpconfig.net 子域)
+DOMAIN,n14.fpconfig.net
+# Cashi 专属 MoEngage 推送与用户生命周期引擎 (sdk-01.moengage.com，历史非 Cashi 命中为 0)
+DOMAIN-SUFFIX,moengage.com
+# Cashi 专属 React Native Bitrise CodePush 热更新通道
+DOMAIN,ea451ad408845e3c.codepush.bitrise.io
+# Cashi 专属 Sentry 错误与性能遥测
+DOMAIN,o4512172835799040.ingest.us.sentry.io
+# Cashi 专属 AppsFlyer 商户归因域 (iwwqdm.launches / skadsdkless / inapps / onelink 等 10 个子域)
+DOMAIN-KEYWORD,iwwqdm
 
 # 注：跨平台共用 KYC 引擎 (sumsub.com / au10tixservices.com / 10tix.me 等) 已独立拆解至 kyc.list（「🪪 KYC 认证」策略组），避免与非英国平台 KYC 串台
