@@ -108,7 +108,7 @@ DOMAIN,o4509983396134912.ingest.de.sentry.io
 DOMAIN-KEYWORD,t0q6nb
 
 # =========================================================================
-# 五、 Cashi 英国电子钱包/银行卡核心、设备指纹与专属 SDK 矩阵 (6 条)
+# 五、 Cashi 英国电子钱包/银行卡核心、设备指纹与 Open Banking 矩阵 (8 条)
 # =========================================================================
 # Cashi 官方核心全系域 (cashi-server / amp-gw / strapi / cdn / cdn.staging / di-relay / app / refer.cashi.com)
 DOMAIN-SUFFIX,cashi.com
@@ -122,5 +122,9 @@ DOMAIN,ea451ad408845e3c.codepush.bitrise.io
 DOMAIN,o4512172835799040.ingest.us.sentry.io
 # Cashi 专属 AppsFlyer 商户归因域 (iwwqdm.launches / skadsdkless / inapps / onelink 等 10 个子域)
 DOMAIN-KEYWORD,iwwqdm
+# Cashi 专属 App 内嵌 Intercom 客服工作区 (gcqmep8p-ios.mobile-messenger.intercom.com，零影响其他站点通用 Intercom)
+DOMAIN-KEYWORD,gcqmep8p
+# 英国 Open Banking 银行直连聚合网关 TrueLayer (auth.truelayer.com，Cashi / Kraken / TransferGo / LemFi 英国银行绑卡与 Faster Payments 充值共用，与 Plaid 同级防落入漏网之鱼)
+DOMAIN-SUFFIX,truelayer.com
 
 # 注：跨平台共用 KYC 引擎 (sumsub.com / au10tixservices.com / 10tix.me 等) 已独立拆解至 kyc.list（「🪪 KYC 认证」策略组），避免与非英国平台 KYC 串台
