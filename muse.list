@@ -1,0 +1,43 @@
+# NAME: muse
+# DESC: Meta Muse (Muse Personal AI Agent / Hatch VM) 专属独立分流规则集
+# REPO: https://github.com/yezi98/meta-rules
+# 用途: 供 nikki(mihomo) 与 Shadowrocket 以 RULE-SET 引用，出口定向至「🧠 Meta Muse」
+#       排在 facebook_domain 与 ai(🤖 AI 生产力) 之前，彻底解耦 Muse 与 Gemini/ChatGPT 出口冲突。
+# 维护: 在 GitHub 修改本文件后，路由器执行 curl 热更新即可生效，无需重启 nikki：
+#       curl -X PUT -H "Authorization: Bearer 653527" http://127.0.0.1:9090/providers/rules/muse_domain
+
+# =========================================================================
+# 一、 Meta Muse 核心 Web / App / 虚拟机 (Hatch VM) 与 API 域 (8 条)
+# =========================================================================
+# Muse 官方主域 (muse.ai，Next.js / Vercel + Meta Proxygen 入口)
+DOMAIN-SUFFIX,muse.ai
+# Muse 内部生产映射域 (x-fb-ip-type: production.museai.com)
+DOMAIN-SUFFIX,museai.com
+# Meta Muse 云端个人 AI 虚拟机核心后端 (hatch.metaaivm.com，192.168.8.115 / .103 实测高频捕获)
+DOMAIN-SUFFIX,metaaivm.com
+# Meta AI / Muse 核心接口与实时长连接 (hatch-api / graph / gateway / edge-chat / edge-chat-latest / shortwave / agent / www.meta.ai)
+DOMAIN-SUFFIX,meta.ai
+# Meta AI / Muse 生成媒体与静态资源托管域 (*.h / *.s / *.cf.metaaiusercontent.com)
+DOMAIN-SUFFIX,metaaiusercontent.com
+# Meta Muse / Hatch 沙箱产物与预览托管域 (*.s / *.cf.ecto1usercontent.com)
+DOMAIN-SUFFIX,ecto1usercontent.com
+# Meta Muse AI Agent 沙箱应用预览 Workers 域 (*.meta-agents-apps.workers.dev)
+DOMAIN-SUFFIX,meta-agents-apps.workers.dev
+# Meta Muse 官方落地页与交互视频 CloudFront CDN (CSP permissions-policy / frame-src 实测捕获)
+DOMAIN,d2wd4rtwmj1kpu.cloudfront.net
+
+# =========================================================================
+# 二、 Meta Muse 专属图谱接口与 OIDC 账号登录域 (7 条，防被 facebook_domain 截胡)
+# =========================================================================
+# Meta Muse App / 端侧并发调用图谱接口 (甲骨文圣何塞 sing-box 实测与 hatch-api.meta.ai 同秒捕获)
+DOMAIN,ar.graph.meta.com
+DOMAIN,meta.graph.meta.com
+# Meta AI 官方产品与演示域 (从 ai.mrs 解耦归口，防止与 Muse 跨区分裂)
+DOMAIN,ai.meta.com
+DOMAIN,aidemos.meta.com
+# Meta Muse OIDC 统一登录与账号中心 (muse.ai /oidc/logged-out form-action & frame-src 实测捕获，不劫持普通 facebook.com/instagram.com)
+DOMAIN,auth.meta.com
+DOMAIN-SUFFIX,od.auth.meta.com
+DOMAIN,accountscenter.meta.com
+
+# 注：2026-12-20 实测核查 192.168.8.115 与 192.168.8.103 全量日志确认 Muse 全部流量均为标准 HTTPS/WSS 域名，无专属裸 IP。
