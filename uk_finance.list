@@ -1,5 +1,5 @@
 # NAME: uk_finance
-# DESC: 英国金融平台专属规则集 (Kraken / Kraken Pro / Krak / TransferGo / LemFi / WorldFirst / Cashi / Infini)
+# DESC: 英国金融平台专属规则集 (Kraken / Kraken Pro / Krak / TransferGo / LemFi / WorldFirst / Cashi / Infini / Jupiter)
 # REPO: https://github.com/yezi98/meta-rules
 # 用途: 供 nikki(mihomo) 与 Shadowrocket 以 RULE-SET 引用，出口定向至「🇬🇧 英国金融平台」(默认锁定 URnetwork 英国家宽)
 # 维护: 在 GitHub 修改本文件后，路由器执行 curl 热更新即可生效，无需重启 nikki：
@@ -144,4 +144,17 @@ DOMAIN,u.expo.dev
 DOMAIN,i.expo.dev
 DOMAIN,assets.eascdn.net
 
-# 注：跨平台共用 KYC 引擎 (sumsub.com / au10tixservices.com / 10tix.me 等) 已独立拆解至 kyc.list（「🪪 KYC 认证」策略组），避免与非英国平台 KYC 串台
+# =========================================================================
+# 七、 Jupiter Mobile / Jupiter Global 英国加密卡核心与遥测矩阵 (5 条)
+# =========================================================================
+# Jupiter Global Card 官方核心域 (api.mobile / identity / analytics.spend.jupiter.global，开卡实测捕获)
+DOMAIN-SUFFIX,jupiter.global
+# Jupiter Mobile 核心 API、遥测与网页域 (mobile-api / sentry-mobile / api / global / docs / cache.jup.ag，已从 Crypto.list 迁移)
+DOMAIN-SUFFIX,jup.ag
+# Jupiter 官方生态备用网关 (已从 Crypto.list 迁移，防止跨区切至台湾节点)
+DOMAIN-SUFFIX,jup.eco
+# Jupiter Global Card 欧盟区 PostHog 产品配置与遥测 (与 identity.jupiter.global 同步触发，防落入漏网之鱼)
+DOMAIN,eu.i.posthog.com
+DOMAIN,eu-assets.i.posthog.com
+
+# 注：跨平台共用 KYC 引擎 (sumsub.com / microblink.com / au10tixservices.com / 10tix.me 等) 已独立拆解至 kyc.list（「🪪 KYC 认证」策略组），避免与非英国平台 KYC 串台

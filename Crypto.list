@@ -437,10 +437,7 @@ DOMAIN-SUFFIX,wintermute.com
 DOMAIN-SUFFIX,cyberx.com
 
 # ── 4. Solana 生态 DEX、Meme 发射台与全链流动性追踪 ──
-# Jupiter (Solana 生态最大 DEX 交易聚合引擎)
-DOMAIN-SUFFIX,jup.ag
-# Jupiter 生态服务备用网关
-DOMAIN-SUFFIX,jup.eco
+# 注：Jupiter (jup.ag / jup.eco / jupiter.global) 已合并至「🇬🇧 英国金融平台」规则集 uk_finance.list（默认锁定 URnetwork 英国家宽）
 # Raydium (Solana 生态核心 AMM 流动性与做市协议)
 DOMAIN-SUFFIX,raydium.io
 # Pump.fun (Solana 知名 Meme 币一键发射与流动性池平台)

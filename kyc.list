@@ -6,8 +6,10 @@
 # 维护: 在 GitHub 修改本文件后，路由器执行 curl 热更新即可生效，无需重启 nikki：
 #       curl -X PUT -H "Authorization: Bearer 653527" http://127.0.0.1:9090/providers/rules/kyc_domain
 
-# ── 1. Sumsub (LemFi / TransferGo / Bybit / OKX / Bitget / Gate / MEXC 等多平台共用) ──
+# ── 1. Sumsub (LemFi / TransferGo / Jupiter / Bybit / OKX / Bitget / Gate / MEXC 等多平台共用) ──
 DOMAIN-SUFFIX,sumsub.com
+# Microblink BlinkID 证件 OCR 扫描 SDK (Sumsub / Jupiter KYC 实测并发调用 baltazar / ping.microblink.com)
+DOMAIN-SUFFIX,microblink.com
 
 # ── 2. Persona (Kraken / Krak / TextNow / OpenAI / Coinbase 等多平台共用) ──
 DOMAIN-SUFFIX,withpersona.com
