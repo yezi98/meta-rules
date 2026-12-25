@@ -11,8 +11,12 @@ DOMAIN-SUFFIX,sumsub.com
 # Microblink BlinkID 证件 OCR 扫描 SDK (Sumsub / Jupiter KYC 实测并发调用 baltazar / ping.microblink.com)
 DOMAIN-SUFFIX,microblink.com
 
-# ── 2. Persona (Kraken / Krak / TextNow / OpenAI / Coinbase 等多平台共用) ──
+# ── 2. Persona (AirTM/Bridge / Kraken / Krak / TextNow / OpenAI / Coinbase 等多平台共用) ──
 DOMAIN-SUFFIX,withpersona.com
+# Persona 内嵌 FingerprintJS Pro TLS 指纹探针、SDK CDN 与 Persona 专属 Sentry 遥测 (AirTM bridge.withpersona.com 实测并发调用，防落入漏网之鱼)
+DOMAIN-SUFFIX,fptls.com
+DOMAIN-SUFFIX,fpcdn.io
+DOMAIN,o175220.ingest.sentry.io
 
 # ── 3. Onfido / Entrust IDV (Revolut / Monzo / TransferGo / 欧美银行与券商常用) ──
 DOMAIN-SUFFIX,onfido.com

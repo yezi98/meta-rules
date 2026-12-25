@@ -1,5 +1,5 @@
 # NAME: uk_finance
-# DESC: 英国金融平台专属规则集 (Kraken / Kraken Pro / Krak / TransferGo / LemFi / WorldFirst / Cashi / Infini / Jupiter)
+# DESC: 英国金融平台专属规则集 (Kraken / Kraken Pro / Krak / TransferGo / LemFi / WorldFirst / Cashi / Infini / Jupiter / AirTM)
 # REPO: https://github.com/yezi98/meta-rules
 # 用途: 供 nikki(mihomo) 与 Shadowrocket 以 RULE-SET 引用，出口定向至「🇬🇧 英国金融平台」(默认锁定 URnetwork 英国家宽)
 # 维护: 在 GitHub 修改本文件后，路由器执行 curl 热更新即可生效，无需重启 nikki：
@@ -157,4 +157,36 @@ DOMAIN-SUFFIX,jup.eco
 DOMAIN,eu.i.posthog.com
 DOMAIN,eu-assets.i.posthog.com
 
-# 注：跨平台共用 KYC 引擎 (sumsub.com / microblink.com / au10tixservices.com / 10tix.me 等) 已独立拆解至 kyc.list（「🪪 KYC 认证」策略组），避免与非英国平台 KYC 串台
+# =========================================================================
+# 八、 AirTM 数字美元账户核心、CloudFront 移动端网关、Kount 反欺诈与客服/归因矩阵 (18 条)
+# =========================================================================
+# AirTM 官方核心与全系镜像域 (app / cdn / www / help / blog / status / api.enterprise.airtm.com 等；CSP connect-src 与实测捕获)
+DOMAIN-SUFFIX,airtm.com
+DOMAIN-SUFFIX,airtm.io
+DOMAIN-SUFFIX,airtm.me
+DOMAIN-SUFFIX,airtm.org
+DOMAIN-SUFFIX,airtm0.com
+DOMAIN-SUFFIX,airtm-1.com
+DOMAIN-SUFFIX,airtm-2.com
+# AirTM iOS 移动端实际核心 CloudFront 源站 (实测命中 111x，ETag/CSP 与 app.airtm.com 完全同源，防落入漏网之鱼)
+DOMAIN,d1cizelmitpn7z.cloudfront.net
+# AirTM AWS S3 专属私有文件与证件/头像上传存储桶 (实测命中 13x，CSP img-src 显式白名单，与 cdn.airtm.com kanto-us-west-2 同系)
+DOMAIN,kanto-us-west-2-private-file-manager-shaymin.s3.us-west-2.amazonaws.com
+# Kount (Equifax) 设备指纹与支付反欺诈采集引擎 (ssl.kaptcha.com，实测命中 16x，零其他设备命中，防 IP 不一致触发风控)
+DOMAIN-SUFFIX,kaptcha.com
+# Bridge (Stripe) 虚拟银行账户与 Visa 虚拟卡清结算通道 (cards-pci.bridge.xyz，CSP connect-src 显式白名单，配合 bridge.withpersona.com)
+DOMAIN-SUFFIX,bridge.xyz
+# GeeTest v4 海外注册/登录验证码 (实测仅 AirTM 触发 2x，精准剥离防落入 cn_domain 泄漏国内 IP，零影响国内 App 的 onepass/api/static.geetest.com)
+DOMAIN,gcaptcha4.geetest.com
+# AirTM 专属 Sentry 错误与性能遥测 (组织代码 o950927，实测命中 48x，CSP connect-src 显式白名单)
+DOMAIN,o950927.ingest.sentry.io
+# AirTM 专属 AppsFlyer 商户归因域 (yl95wb.launches / skadsdkless / conversions / attr / gcdsdk 等 7 个子域合计 105x，防被 chiefgroup 规则截胡至香港)
+DOMAIN-KEYWORD,yl95wb
+# AirTM 专属 CleverTap 用户运营与推送引擎 (clevertap-prod.com / us1 / us1-spiky.clevertap-prod.com，实测 10x，历史非 AirTM 命中为 0)
+DOMAIN-SUFFIX,clevertap-prod.com
+# AirTM 专属 Freshchat / Freshdesk 在线客服与媒体存储桶 (msdk / config-msdk.freshchat.com / airtm.freshdesk.com / fc-use1-00-pics-bkt-00，历史非 AirTM 命中为 0)
+DOMAIN-SUFFIX,freshchat.com
+DOMAIN,fc-use1-00-pics-bkt-00.s3.amazonaws.com
+DOMAIN,airtm.freshdesk.com
+
+# 注：跨平台共用 KYC 引擎 (sumsub.com / microblink.com / withpersona.com / fptls.com / fpcdn.io / au10tixservices.com / 10tix.me 等) 已独立拆解至 kyc.list（「🪪 KYC 认证」策略组），避免与非英国平台 KYC 串台
