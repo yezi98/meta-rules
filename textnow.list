@@ -44,7 +44,7 @@ IP-CIDR,18.97.0.0/18,no-resolve
 DOMAIN-SUFFIX,vungle.com
 DOMAIN-SUFFIX,liftoff.io
 DOMAIN-SUFFIX,amazon-adsystem.com
-DOMAIN-SUFFIX,pubmatic.com
+# 注：已移除宽泛的 pubmatic.com（实测其他常驻 App 12h 后台高频触发 2,671 次，避免持续消耗付费机场流量）
 DOMAIN-SUFFIX,inner-active.mobi
 DOMAIN-SUFFIX,fyber.com
 DOMAIN-SUFFIX,inmobi.com
