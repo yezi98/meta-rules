@@ -1,0 +1,40 @@
+# NAME: hk_finance
+# DESC: 香港金融平台专属规则集 (Altery 等香港数字银行/支付平台，与港股券商独立解耦)
+# REPO: https://github.com/yezi98/meta-rules
+# 用途: 供 nikki(mihomo) 与 Shadowrocket 以 RULE-SET 引用，出口定向至「🇭🇰 香港金融平台」(默认锁定 URnetwork 香港家宽)
+# 维护: 在 GitHub 修改本文件后，路由器执行 curl 热更新即可生效，无需重启 nikki：
+#       curl -X PUT -H "Authorization: Bearer 653527" http://127.0.0.1:9090/providers/rules/hk_finance_domain
+
+# =========================================================================
+# 一、 Altery 香港账户核心、设备指纹风控、支付网关与专属遥测矩阵 (11 条)
+# =========================================================================
+# ── 1. Altery 官方核心与生态域 ──
+# 涵盖 api / sentry / sso / app / www / my / help / status / docs.altery.com (实测 api 74x / sentry 44x / sso 1x / altery.com 1x)
+DOMAIN-SUFFIX,altery.com
+# Altery 英国关联实体官方域 (实测 HTTP 200 可达，统一收口防跨区)
+DOMAIN-SUFFIX,altery.co.uk
+
+# ── 2. Altery 专属设备指纹反欺诈风控矩阵 (FingerprintJS Pro) ──
+# Altery 专属设备指纹配置分片 (实测 13x，历史非 Altery 命中为 0；排在 chiefgroup_domain 之前，防止被 fpconfig.net 泛规则截胡至港股券商组)
+DOMAIN,n2.fpconfig.net
+# Altery FingerprintJS Pro 核心采集 API (实测 3x 与 n2.fpconfig.net 同秒触发，历史非 Altery 命中为 0；排在 uk_finance_domain 之前，防走英国家宽导致港英 IP 割裂，同时保留 uk_finance 的 euc1-turn.fpjs.io 规则不受影响)
+DOMAIN,api.fpjs.io
+
+# ── 3. Altery 专属归因与行为遥测 ──
+# Altery 专属 AppsFlyer 商户归因域 (v8zrpu.skadsdkless / inapps / launches / dynamic-report-api / skadsdk / gcdsdk / dynamic-config-api / conversions / cdn-settings 等 9 个子域合计 37x；排在 chiefgroup_domain 与 Crypto 规则集之前防截胡)
+DOMAIN-KEYWORD,v8zrpu
+# Altery 专属 Mixpanel 事件遥测 (实测 api-eu 7x / api 1x 与 sentry/api.altery.com 同秒触发，历史非 Altery 命中为 0)
+DOMAIN,api-eu.mixpanel.com
+DOMAIN,api.mixpanel.com
+
+# ── 4. Altery 内嵌卡支付/收单网关与客服聊天矩阵 (api/app/sso.altery.com CSP 白名单核验，零规则冲突) ──
+# ECommPay 银行卡充值与支付网关 (api.altery.com CSP default-src/script-src/img-src 显式白名单)
+DOMAIN-SUFFIX,ecommpay.com
+# Cardpay / Unlimit (Unlimint) 发卡与收单 3DS 支付内嵌框 (api/app.altery.com CSP frame-src/frame-ancestors 显式白名单)
+DOMAIN-SUFFIX,cardpay.com
+DOMAIN-SUFFIX,unlimint.com
+# Zendesk Sunshine Conversations (Smooch) App 内嵌实时客服通道 (api/app/sso.altery.com CSP 显式白名单，注：altery.zendesk.com 已关闭 301 故不收录)
+DOMAIN-SUFFIX,smooch.io
+
+# 注1：本次实测 Altery 全链路零裸 IP 直连，无需添加 IP-CIDR。
+# 注2：Altery 开户 KYC 使用的 Sumsub (api/static/dint.sumsub.com) 已独立收录至 kyc.list（「🪪 KYC 认证」策略组）；做香港平台 KYC 时请在面板将「🪪 KYC 认证」切至「🇭🇰 URnetwork-香港家宽节点组」。
