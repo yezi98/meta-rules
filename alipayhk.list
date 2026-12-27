@@ -1,0 +1,40 @@
+# NAME: alipayhk
+# DESC: 香港支付宝 (AlipayHK) 与蚂蚁国际 Alipay+ 跨境收银台专属规则集
+# REPO: https://github.com/yezi98/meta-rules
+# 用途: 供 nikki(mihomo) 与 Shadowrocket 以 RULE-SET 引用，出口定向至「🇭🇰 AlipayHK」
+# 维护: 在 GitHub 修改本文件后，路由器执行 curl 热更新即可生效，无需重启 nikki：
+#       curl -X PUT -H "Authorization: Bearer 653527" http://127.0.0.1:9090/providers/rules/alipayhk_domain
+
+# =========================================================================
+# 一、 AlipayHK 官方主域与客户端核心网关 (6 条)
+# =========================================================================
+# AlipayHK 官方主域与跳转域 (www.alipay.hk -> 302 www.alipayhk.com)
+DOMAIN-SUFFIX,alipay.hk
+DOMAIN-SUFFIX,alipayhk.com
+# AlipayHK 移动端核心业务、新加坡网关与图片源站 (实测捕获 imgs-ac.alipay.com)
+DOMAIN,myh2hk.alipay.com
+DOMAIN,imdap-sea.alipay.com
+DOMAIN,imgs-ac.alipay.com
+# www.alipay.hk 底层跳转源站 (Cloudflare DoH 实测 CNAME)
+DOMAIN,basement-hk.alipay.com
+
+# =========================================================================
+# 二、 Alipay+ / 蚂蚁国际商户网页唤起与跨境收银台接口 (4 条)
+# =========================================================================
+# Alipay+ 海外聚合收银台 (实测 192.168.8.103 捕获 open-sea.alipayplus.com，原误落 alibaba_domain 直连)
+DOMAIN-SUFFIX,alipayplus.com
+# 商户网页 (如 Club Sim / PCCW OnePayment 等香港商户) 拉起 AlipayHK App 支付的国际收银台域 (原误落 alipay.com 直连)
+DOMAIN,intlmapi.alipay.com
+DOMAIN,open-sea-global.alipay.com
+DOMAIN,global.alipay.com
+
+# =========================================================================
+# 三、 实测 CNAME 直连防穿透补强 (6 条)
+# （因 alipay.com / alibaba_domain 在 dns.fake-ip-filter 中跳过 Fake-IP，Mihomo 反查易直接命中 CNAME 目标域）
+# =========================================================================
+DOMAIN,myh2hk.alipaydns.com
+DOMAIN,hk-sproxy.alipaydns.com
+DOMAIN,sg.rr2.internet-intl.spanner.alipaydns.com
+DOMAIN,sg-divide.rr2.internet-intl.spanner.alipaydns.com
+DOMAIN,useast-inner-vips.alipaydns.com
+DOMAIN,54ny3c59097e7xmt.aliyunddos0009.com
