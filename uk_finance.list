@@ -1,5 +1,5 @@
 # NAME: uk_finance
-# DESC: 英国金融平台专属规则集 (Kraken / Kraken Pro / Krak / TransferGo / LemFi / WorldFirst / Cashi / Infini / Jupiter / AirTM)
+# DESC: 英国金融平台专属规则集 (Kraken / Kraken Pro / Krak / TransferGo / LemFi / WorldFirst / Cashi / Infini / Jupiter / AirTM / dtcpay)
 # REPO: https://github.com/yezi98/meta-rules
 # 用途: 供 nikki(mihomo) 与 Shadowrocket 以 RULE-SET 引用，出口定向至「🇬🇧 英国金融平台」(默认锁定 URnetwork 英国家宽)
 # 维护: 在 GitHub 修改本文件后，路由器执行 curl 热更新即可生效，无需重启 nikki：
@@ -192,5 +192,22 @@ DOMAIN-SUFFIX,clevertap-prod.com
 DOMAIN-SUFFIX,freshchat.com
 DOMAIN,fc-use1-00-pics-bkt-00.s3.amazonaws.com
 DOMAIN,airtm.freshdesk.com
+
+# =========================================================================
+# 九、 dtcpay 个人账户、Visa 数字卡服务 (Digital Card Service)、反欺诈与专属归因遥测矩阵 (7 条)
+# =========================================================================
+# dtcpay 官方核心与全系子域 (personal / www / business / api / app.dtcpay.com，实测 personal 207x)
+DOMAIN-SUFFIX,dtcpay.com
+# dtcpay 官方静态资源 CDN 与关联业务域 (实测 static.dtcpayment.net 6x，dtcpayment.com TLS 可达)
+DOMAIN-SUFFIX,dtcpayment.net
+DOMAIN-SUFFIX,dtcpayment.com
+# dtcpay Visa 数字卡发卡与绑卡管理平台 (www.digitalcardservice.com，实测 42x 与 personal.dtcpay.com 同秒触发，历史非 dtcpay 命中为 0)
+DOMAIN-SUFFIX,digitalcardservice.com
+# Visa ThreatMetrix 专属设备指纹反欺诈探针 (thm12.visa.com:443/8080，实测 4x 与 digitalcardservice 并发触发，历史非 dtcpay 命中为 0)
+DOMAIN,thm12.visa.com
+# dtcpay 专属 AppsFlyer 商户归因域 (g2xqf0.skadsdkless / launches / cdn-settings / conversions / inapps 等 10 个子域合计 58x，防被 chiefgroup / Crypto 截胡)
+DOMAIN-KEYWORD,g2xqf0
+# dtcpay 持续触发的 Mixpanel 事件遥测 (实测 17x，从 hk_finance.list 迁入；Altery 实际日常使用 api-eu.mixpanel.com 保留在 hk_finance.list)
+DOMAIN,api.mixpanel.com
 
 # 注：跨平台共用 KYC 引擎 (sumsub.com / microblink.com / withpersona.com / fptls.com / fpcdn.io / au10tixservices.com / 10tix.me 等) 已独立拆解至 kyc.list（「🪪 KYC 认证」策略组），避免与非英国平台 KYC 串台
