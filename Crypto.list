@@ -344,11 +344,16 @@ DOMAIN-SUFFIX,nexo.com
 DOMAIN-SUFFIX,nexo.io
 # OSL (香港证监会持牌合规机构级数字资产交易所)
 DOMAIN-SUFFIX,osl.com
-# Backpack Exchange 合规交易所、Backpack Wallet、Mad Lads 地理风控校验 Worker 与专属 Sentry (2026-12-26 日志排查补录)
+# Backpack Exchange 合规交易所、Backpack Wallet、官方镜像域 (bpx.works / bpx.ninja)、xNFTs 静态与接口、Mad Lads 地理风控校验及专属 Sentry/Intercom (2026-12-26 & 12-28 日志补录)
 DOMAIN-SUFFIX,backpack.exchange
 DOMAIN-SUFFIX,backpack.app
 DOMAIN-SUFFIX,madlads.com
+DOMAIN-SUFFIX,bpx.works
+DOMAIN-SUFFIX,bpx.ninja
+DOMAIN,backpack-api.xnfts.dev
+DOMAIN,exchange-static.xnftdata.com
 DOMAIN,o4506417560485888.ingest.us.sentry.io
+DOMAIN-KEYWORD,hhqys86u
 
 
 # =========================================================================
