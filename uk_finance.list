@@ -2,8 +2,7 @@
 # DESC: 英国金融平台专属规则集 (Kraken / Kraken Pro / Krak / TransferGo / LemFi / WorldFirst / Cashi / Infini / Jupiter / AirTM / dtcpay)
 # REPO: https://github.com/yezi98/meta-rules
 # 用途: 供 nikki(mihomo) 与 Shadowrocket 以 RULE-SET 引用，出口定向至「🇬🇧 英国金融平台」(默认锁定 URnetwork 英国家宽)
-# 维护: 在 GitHub 修改本文件后，路由器执行 curl 热更新即可生效，无需重启 nikki：
-#       curl -X PUT -H "Authorization: Bearer 653527" http://127.0.0.1:9090/providers/rules/uk_finance_domain
+# 维护：提交后在面板更新对应的规则集，或等待自动刷新。
 
 # =========================================================================
 # 一、 Kraken / Kraken Pro / Krak 合规交易与反欺诈风控矩阵 (17 条)

@@ -9,10 +9,7 @@
 #    原因：本规则集包含 wide 匹配 DOMAIN-SUFFIX,whatsapp.net 以及 Meta 官方 ASN，
 #    会吃掉媒体子域与 CDN IP，因此媒体规则集必须置顶优先匹配。
 #
-# 维护（改完在 GitHub 提交后，路由器执行 curl 热更新即可生效，【不用重启 nikki】）：
-#   curl -X PUT -H "Authorization: Bearer 653527" \
-#        http://192.168.8.2:9090/providers/rules/whatsapp
-#   返回 204 即生效；不手动更新也会 24h 内自动拉取。
+# 维护：提交后在面板更新对应的规则集，或等待自动刷新。
 #
 # 出口：💬 WhatsApp（select）建议钉在自建独享节点 —— 消息是小包长连接，
 #       独享原生静态 IP 保障账号绝对安全，杜绝共享机场节点关联封号。

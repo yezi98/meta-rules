@@ -8,10 +8,7 @@
 #      - RULE-SET,whatsapp,💬 WhatsApp             ← 后
 #    因为 whatsapp.list 里的 DOMAIN-SUFFIX,whatsapp.net 会吃掉下面的媒体子域。
 #
-# 维护（改完在 GitHub 提交后，路由器执行 curl 热更新即可生效，【不用重启 nikki】）：
-#   curl -X PUT -H "Authorization: Bearer 653527" \
-#        http://192.168.8.2:9090/providers/rules/whatsapp_media
-#   返回 204 即生效；不手动更新也会 24h 内自动拉取。
+# 维护：提交后在面板更新对应的规则集，或等待自动刷新。
 #
 # 出口：💬 WhatsApp媒体（select）当前首选 🇭🇰 小太阳-香港专线组 ——
 #       媒体是大文件传输，对 RTT + 吞吐敏感（实测香港专线 30ms 秒传，彻底杜绝跨洋拥塞退避与转圈）。

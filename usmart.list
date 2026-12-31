@@ -2,8 +2,7 @@
 # DESC: 盈立证券 / 盈立智投 (uSMART Securities) 全矩阵专属分流规则集
 # REPO: https://github.com/yezi98/meta-rules
 # 用途: 供 nikki(mihomo) 以 RULE-SET 引用，出口定向至「🇭🇰 香港金融证券」策略组
-# 维护: 在 GitHub 直接修改本文件提交后，在局域网任意终端执行下方命令即可秒级热更新，无需重启旁路由：
-#       curl -X PUT -H "Authorization: Bearer 653527" http://192.168.8.2:9090/providers/rules/usmart_domain
+# 维护：提交后在面板更新对应的规则集，或等待自动刷新。
 
 # =========================================================================
 # 一、 uSMART 新加坡与亚太移动端交易核心与 API 集群

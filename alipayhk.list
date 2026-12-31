@@ -2,8 +2,7 @@
 # DESC: 香港支付宝 (AlipayHK) 与蚂蚁国际 Alipay+ 跨境收银台专属规则集
 # REPO: https://github.com/yezi98/meta-rules
 # 用途: 供 nikki(mihomo) 与 Shadowrocket 以 RULE-SET 引用，出口定向至「🇭🇰 AlipayHK」
-# 维护: 在 GitHub 修改本文件后，路由器执行 curl 热更新即可生效，无需重启 nikki：
-#       curl -X PUT -H "Authorization: Bearer 653527" http://127.0.0.1:9090/providers/rules/alipayhk_domain
+# 维护：提交后在面板更新对应的规则集，或等待自动刷新。
 
 # =========================================================================
 # 一、 AlipayHK 官方主域与客户端核心网关 (6 条)

@@ -3,8 +3,7 @@
 #
 # 用途: 供 nikki(mihomo) 以 RULE-SET 引用，出口定向至「🚀 默认代理」
 # 目标: 彻底根除 TestFlight 启动卡死 (80s 超时) 及更新时报「无法接入 App Store Connect」
-# 维护: 在 GitHub 修改本文件后，路由器执行 curl 热更新即可生效，无需重启 nikki：
-#       curl -X PUT -H "Authorization: Bearer 653527" http://192.168.8.2:9090/providers/rules/testflight
+# 维护：提交后在面板更新对应的规则集，或等待自动刷新。
 #
 # ★ 位置要求：RULE-SET,testflight 必须排在
 #     ① RULE-SET,appstore_domain   ② RULE-SET,apple_domain   ③ IP-CIDR,17.0.0.0/8

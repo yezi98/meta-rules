@@ -2,8 +2,7 @@
 # DESC: 香港金融平台专属规则集 (Altery 等香港数字银行/支付平台，与港股券商独立解耦)
 # REPO: https://github.com/yezi98/meta-rules
 # 用途: 供 nikki(mihomo) 与 Shadowrocket 以 RULE-SET 引用，出口定向至「🇭🇰 香港金融平台」(默认锁定 URnetwork 香港家宽)
-# 维护: 在 GitHub 修改本文件后，路由器执行 curl 热更新即可生效，无需重启 nikki：
-#       curl -X PUT -H "Authorization: Bearer 653527" http://127.0.0.1:9090/providers/rules/hk_finance_domain
+# 维护：提交后在面板更新对应的规则集，或等待自动刷新。
 
 # =========================================================================
 # 一、 Altery 香港账户核心、设备指纹风控、支付网关与专属遥测矩阵 (10 条)

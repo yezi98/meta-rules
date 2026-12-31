@@ -2,8 +2,7 @@
 # DESC: Talkatone 美国虚拟网络电话专线规则集
 # REPO: https://github.com/yezi98/meta-rules
 # 用途: 供 nikki(mihomo) 以 RULE-SET 引用，出口定向至「🇺🇲 Talkatone」(美国家宽)
-# 维护: 在 GitHub 修改本文件后，路由器执行 curl 热更新即可生效，无需重启 nikki：
-#       curl -X PUT -H "Authorization: Bearer 653527" http://127.0.0.1:9090/providers/rules/talkatone
+# 维护：提交后在面板更新对应的规则集，或等待自动刷新。
 
 # ── 1. 核心信令与负载均衡长连接 (XMPP 端口 5222 / 443) ──
 # 涵盖华盛顿 lb-iad-01、圣何塞 xmpp-sjc-*、relay-sjc-* 等集群

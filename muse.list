@@ -3,8 +3,7 @@
 # REPO: https://github.com/yezi98/meta-rules
 # 用途: 供 nikki(mihomo) 与 Shadowrocket 以 RULE-SET 引用，出口定向至「🧠 Meta Muse」
 #       排在 facebook_domain 与 ai(🤖 AI 生产力) 之前，彻底解耦 Muse 与 Gemini/ChatGPT 出口冲突。
-# 维护: 在 GitHub 修改本文件后，路由器执行 curl 热更新即可生效，无需重启 nikki：
-#       curl -X PUT -H "Authorization: Bearer 653527" http://127.0.0.1:9090/providers/rules/muse_domain
+# 维护：提交后在面板更新对应的规则集，或等待自动刷新。
 
 # =========================================================================
 # 一、 Meta Muse 核心 Web / App / 虚拟机 (Hatch VM) 与 API 域 (8 条)
