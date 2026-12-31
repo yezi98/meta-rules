@@ -1,9 +1,8 @@
 # NAME: Crypto
 # DESC: 加密货币交易所 (CEX)、去中心化金融 (DeFi)、Web3、钱包、链上数据与加密出入金专属全量分流规则集
 # REPO: https://github.com/yezi98/meta-rules
-# 用途: 供 nikki(mihomo) 以 RULE-SET (behavior: classical) 引用，出口定向至「🪙 Crypto / Wise」策略组（严选台湾 WARP 极净出口）
-# 维护: 在 GitHub 直接编辑本文件提交后，在局域网终端执行下方命令（或面板点更新），即可秒级热更新生效，无需重启旁路由：
-#       curl -X PUT -H "Authorization: Bearer 653527" http://192.168.8.2:9090/providers/rules/crypto_user
+# 用途：供 Nikki / Mihomo 以 classical 规则集引入，分流目标由本地配置指定。
+# 维护：提交后在面板更新对应的规则集，或等待自动刷新。
 
 # =========================================================================
 # 一、 币安 (Binance) 官方生态与动态防封域名集群
@@ -609,11 +608,9 @@ DOMAIN-SUFFIX,wynd.network
 # =========================================================================
 # 十八、 交易所移动端归因分析与客服通信基础设施
 # =========================================================================
-# AppsFlyer 移动端广告归因与风控安全官方主站 (交易所 App 必备)
-DOMAIN-SUFFIX,appsflyer.com
-# AppsFlyer SDK 移动端安全配置与动态上报全矩阵 (涵盖 launches 等子域)
-DOMAIN-SUFFIX,appsflyersdk.com
-# AppsFlyer SDK 移动端安全配置与风控 CDN 通道
-DOMAIN-SUFFIX,xhpjc6-cdn-settings.appsflyersdk.com
+# AppsFlyer 仅匹配交易所使用的具体主机。
+DOMAIN,zftksc.cdn-settings.appsflyersdk.com
+DOMAIN,zftksc.launches.appsflyersdk.com
+DOMAIN,xhpjc6-cdn-settings.appsflyersdk.com
 # Zendesk Sunshine Conversations 实时 WebSocket 国际客服消息通道
 DOMAIN-SUFFIX,pod-15-sunco-ws.zendesk.com

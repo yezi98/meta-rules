@@ -2,8 +2,7 @@
 # DESC: 香港致富证券 / 致富金融 / 致富通 (Top Trader) 专属全量分流规则集
 # REPO: https://github.com/yezi98/meta-rules
 # 用途: 供 nikki(mihomo) 以 RULE-SET 引用，出口定向至「🇭🇰 香港金融证券」
-# 维护: 在 GitHub 修改本文件后，路由器执行 curl 热更新即可生效，无需重启 nikki：
-#       curl -X PUT -H "Authorization: Bearer 653527" http://192.168.8.2:9090/providers/rules/chiefgroup_domain
+# 维护：提交后在面板更新对应的规则集，或等待自动刷新。
 
 # ── 1. 致富集团香港官方网站与主服务 ──
 # 涵盖官网 www、网页行情 quote、新股 IPO ipo-h5、客户服务 service 等
@@ -30,8 +29,12 @@ DOMAIN-SUFFIX,zft2025.com
 # ── 6. 致富证券海外在线客服网关 ──
 DOMAIN,chiefgroup.udeskglobal.com
 
-# ── 7. 致富通移动端归因与数据统计 SDK (包含 AppsFlyer 动态子域与 Singular iOS MMP) ──
-DOMAIN-SUFFIX,appsflyersdk.com
+# ── 7. 移动端归因与数据统计 ──
+# 保留历史券商会话中出现的具体主机，避免匹配其他应用共用的 AppsFlyer 域名。
+DOMAIN,v1d3dx.cdn-settings.appsflyersdk.com
+DOMAIN,v1d3dx.launches.appsflyersdk.com
+DOMAIN,ovwean.launches.appsflyersdk.com
+DOMAIN,ovwean.inapps.appsflyersdk.com
 DOMAIN-SUFFIX,singular.net
 
 # ── 8. 致富通移动端海外推送通道 (EngageLab 香港集群，保障行情预警与成交即时通知) ──
