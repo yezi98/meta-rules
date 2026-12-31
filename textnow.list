@@ -39,34 +39,8 @@ DOMAIN-SUFFIX,braze-images.com
 DOMAIN-SUFFIX,adsbynimbus.com
 IP-CIDR,18.97.0.0/18,no-resolve
 
-# ── 6. TextNow 看广告赚点数（激励视频广告联盟、竞价与 IAB 合规校验，统一走美国家宽）──
-DOMAIN-SUFFIX,vungle.com
-DOMAIN-SUFFIX,liftoff.io
-DOMAIN-SUFFIX,amazon-adsystem.com
-# 注：已移除宽泛的 pubmatic.com（实测其他常驻 App 12h 后台高频触发 2,671 次，避免持续消耗付费机场流量）
-DOMAIN-SUFFIX,inner-active.mobi
-DOMAIN-SUFFIX,fyber.com
-DOMAIN-SUFFIX,inmobi.com
-DOMAIN-SUFFIX,inmobi.cn
-DOMAIN-SUFFIX,inmobicdn.net
-DOMAIN-SUFFIX,bidmachine.io
-DOMAIN-SUFFIX,iabtechlab.com
-DOMAIN-SUFFIX,app-ads-services.com
-DOMAIN,imasdk.googleapis.com
-DOMAIN,pubads.g.doubleclick.net
-DOMAIN,securepubads.g.doubleclick.net
-DOMAIN,googleads.g.doubleclick.net
-DOMAIN,pagead2.googlesyndication.com
-DOMAIN,tpc.googlesyndication.com
-DOMAIN,www.googletagservices.com
-DOMAIN-SUFFIX,smadex.com
-DOMAIN-SUFFIX,doubleverify.com
-DOMAIN-SUFFIX,dv.tech
-DOMAIN-SUFFIX,moloco.com
-DOMAIN-SUFFIX,adsmoloco.com
-DOMAIN-SUFFIX,transcend.io
-DOMAIN-SUFFIX,transcend-cdn.com
-DOMAIN-SUFFIX,transcend-mobile-consent.com
-DOMAIN-SUFFIX,tappx.com
-DOMAIN-SUFFIX,mobilefuse.com
-DOMAIN-SUFFIX,verve.net
+# ── 6. 通用广告联盟域名已移除（2027-01-01 精修）──
+# 原因：📱 TextNow 已切换至按 GB 计费的 🇺🇸 URnetwork-美国家宽组，
+# 原第 6 节收录的通用广告域（vungle / moloco / inmobi / amazon-adsystem / doubleclick / googlesyndication 等）
+# 实测被全屋非 TextNow 设备每天触发 650+ 次，会持续消耗付费家宽流量并降低住宅 IP 纯净度。
+# 核心 TextNow API / VoIP / PerimeterX / Eppo / Braze iad-07 / Nimbus（第 1–5 节）均完整保留不受影响。
